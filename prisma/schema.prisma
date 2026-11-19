@@ -1,0 +1,21 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+  schemas  = ["p_poll_plugin"]
+}
+
+model PollPluginEntry {
+  id        String   @id @default(cuid())
+  userId    String
+  args      String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@map("entries")
+  @@schema("p_poll_plugin")
+}

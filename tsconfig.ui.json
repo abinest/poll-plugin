@@ -1,0 +1,9 @@
+{
+  "extends": "@abinest/tsconfig/vue.json",
+  "compilerOptions": {
+    "types": [],
+    "rootDir": "src",
+    "noEmit": true
+  },
+  "include": ["src/ui.ts", "src/**/*.vue"]
+}

@@ -1,0 +1,12 @@
+{
+  "extends": "@abinest/tsconfig/base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "rootDir": "src",
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src"],
+  "exclude": ["src/**/*.spec.ts", "src/ui.ts", "src/**/*.vue"]
+}
