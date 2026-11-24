@@ -4,7 +4,13 @@ import pluginVue from "eslint-plugin-vue";
 import tseslint from "typescript-eslint";
 import vueParser from "vue-eslint-parser";
 
-const PANEL_FILES = ["src/ui.ts", "src/**/*.vue"];
+const PANEL_FILES = [
+  "src/ui.ts",
+  "src/**/*.vue",
+  "src/locales/**/*.ts",
+  "src/usePoll*.ts",
+  "src/vue-shims.d.ts",
+];
 
 /** Plugin ESLint config: shared base for the server entry, Vue rules for the panel entry. */
 export default tseslint.config(
@@ -14,7 +20,7 @@ export default tseslint.config(
       "dist/**",
       "src/generated/**",
       "prisma.config.ts",
-      "src/**/*.spec.ts",
+      "tests/**",
       "scripts/**",
     ],
   },

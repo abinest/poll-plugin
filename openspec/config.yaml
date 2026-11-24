@@ -30,3 +30,10 @@ schema: spec-driven
 #     archive:
 #       guidance:
 #         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - If tasks.md starts with a "Create git branch" task, run it before any investigation or code edit: create the branch with `git switch -c <name>` and tick the checkbox. The user approved this during propose, so it is the only git state change you may make. If tasks.md has no such task, stay on the current branch and do not create one.
+      - Work one task at a time. Before editing, investigate read-only. Read the code, spec and design sections the task touches, then report a short summary (files to change, patterns to follow, any mismatch with the spec). If the task is wrong or too large, stop and suggest updating the change instead of working around it.
+      - After implementing a task, run lint, typecheck and tests through Turbo filtered to the touched packages, then tick the checkbox in tasks.md.
+      - After each task, STOP, list the changed files. Continue to the next task only when the user says so.

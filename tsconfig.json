@@ -5,8 +5,18 @@
     "moduleResolution": "NodeNext",
     "noEmit": true,
     "rootDir": "src",
-    "allowImportingTsExtensions": true
+    "allowImportingTsExtensions": true,
+    "sourceMap": true
   },
-  "include": ["src"],
-  "exclude": ["src/**/*.spec.ts", "src/ui.ts", "src/**/*.vue"]
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/ui.ts",
+    "src/**/*.vue",
+    "src/locales/**",
+    "src/usePoll*.ts",
+    "src/vue-shims.d.ts"
+  ]
 }

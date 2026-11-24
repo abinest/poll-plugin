@@ -9,13 +9,61 @@ datasource db {
   schemas  = ["p_poll_plugin"]
 }
 
-model PollPluginEntry {
-  id        String   @id @default(cuid())
-  userId    String
-  args      String   @default("")
-  createdAt DateTime @default(now())
+enum PollResultsVisibility {
+  ALWAYS
+  AFTER_VOTE
+  AFTER_CLOSE
 
-  @@index([userId, createdAt])
-  @@map("entries")
+  @@schema("p_poll_plugin")
+}
+
+model Poll {
+  id                String                @id @default(cuid())
+  roomId            String
+  creatorId         String
+  question          String
+  multiple          Boolean
+  maxChoices        Int
+  anonymous         Boolean
+  resultsVisibility PollResultsVisibility
+  allowChange       Boolean
+  revision          Int                   @default(0)
+  closesAt          DateTime?
+  closedAt          DateTime?
+  createdAt         DateTime              @default(now())
+  options           PollOption[]
+  votes             PollVote[]
+
+  @@index([roomId])
+  @@map("polls")
+  @@schema("p_poll_plugin")
+}
+
+model PollOption {
+  id       String     @id @default(cuid())
+  pollId   String
+  label    String
+  position Int
+  poll     Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  votes    PollVote[]
+
+  @@unique([pollId, position])
+  @@map("poll_options")
+  @@schema("p_poll_plugin")
+}
+
+model PollVote {
+  id        String     @id @default(cuid())
+  pollId    String
+  optionId  String
+  userId    String
+  createdAt DateTime   @default(now())
+  poll      Poll       @relation(fields: [pollId], references: [id], onDelete: Cascade)
+  option    PollOption @relation(fields: [optionId], references: [id], onDelete: Cascade)
+
+  @@unique([pollId, optionId, userId])
+  @@index([pollId, userId])
+  @@index([optionId, createdAt])
+  @@map("poll_votes")
   @@schema("p_poll_plugin")
 }

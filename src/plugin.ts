@@ -1,47 +1,50 @@
-import { definePlugin, runPrismaMigration, type PluginDb } from "@abinest/plugin-sdk-server";
+import {
+  definePlugin,
+  runPrismaMigration,
+  type PluginAppCtx,
+  type PluginDb,
+} from "@abinest/plugin-sdk-server";
 
-import { type PingResponse } from "./contract.ts";
+import { createKeyedQueue } from "./poll-queue.ts";
+import { createPollRouteContext } from "./routes/context.ts";
+import { createPollRoute } from "./routes/create-poll.ts";
+import { getStateRoute } from "./routes/get-state.ts";
+import { getVotersRoute } from "./routes/get-voters.ts";
+import { postCloseRoute } from "./routes/post-close.ts";
+import { postVoteRoute } from "./routes/post-vote.ts";
 
 import type { PrismaClient } from "./generated/prisma/client.js";
 
-export function createPollPluginPlugin(createPrisma: (db: PluginDb) => PrismaClient) {
+export interface PollPluginOptions {
+  now?: () => Date;
+}
+
+export function createPollPluginPlugin(
+  createPrisma: (db: PluginDb) => PrismaClient,
+  options: PollPluginOptions = {},
+) {
+  const now = options.now ?? (() => new Date());
+  const queued = createKeyedQueue();
   let prisma: PrismaClient | undefined;
 
+  function db(): PrismaClient {
+    if (!prisma) {
+      throw new Error("poll-plugin prisma is not started");
+    }
+    return prisma;
+  }
+
   return definePlugin({
-    async start(app) {
+    async start(app: PluginAppCtx) {
       await runPrismaMigration(app);
       prisma = createPrisma(app.db);
 
-      app.routes.register({
-        method: "GET",
-        path: "/ping",
-        auth: "session",
-        handle: (req): PingResponse => {
-          const user = req.auth.user;
-          if (!user) {
-            throw new Error("session route missing user");
-          }
-          app.log.info(`[PING]: ping from ${user.userId}`);
-          return { userId: user.userId };
-        },
-      });
-
-      app.commands.register({
-        name: "poll-plugin",
-        handle: async (cmd) => {
-          const client = prisma;
-          if (!client) {
-            throw new Error("poll-plugin prisma is not started");
-          }
-          await client.pollPluginEntry.create({
-            data: { userId: cmd.userId, args: cmd.args },
-          });
-          return app.messages.send({
-            roomId: cmd.roomId,
-            body: `Poll Plugin received: ${cmd.args || "(no arguments)"}`,
-          });
-        },
-      });
+      const ctx = createPollRouteContext({ app, now, db, queued });
+      app.routes.register(createPollRoute(ctx));
+      app.routes.register(getStateRoute(ctx));
+      app.routes.register(postVoteRoute(ctx));
+      app.routes.register(postCloseRoute(ctx));
+      app.routes.register(getVotersRoute(ctx));
     },
     async stop() {
       await prisma?.$disconnect();
