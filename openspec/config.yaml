@@ -1,0 +1,39 @@
+schema: spec-driven
+
+# Project context (optional)
+# Add only constraints that should guide OpenSpec artifacts and workflows.
+# Include constraints an agent cannot infer by reading the code.
+# Keep general project documentation and discoverable codebase facts out.
+# Example:
+#   context: |
+#     Designs and tasks must cover Windows, macOS, and Linux
+#     Write all artifacts in Spanish
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always state what is out of scope
+#     tasks:
+#       - Break tasks into chunks of max 2 hours
+
+# Per-operation guidance (optional)
+# Add advisory guidance for how apply and archive work should be conducted.
+# This is separate from artifact rules above.
+# Example:
+#   operations:
+#     apply:
+#       guidance:
+#         - Keep test summaries concise
+#     archive:
+#       guidance:
+#         - Summarize the archive outcome before finishing
+operations:
+  apply:
+    guidance:
+      - If tasks.md starts with a "Create git branch" task, run it before any investigation or code edit: create the branch with `git switch -c <name>` and tick the checkbox. The user approved this during propose, so it is the only git state change you may make. If tasks.md has no such task, stay on the current branch and do not create one.
+      - Work one task at a time. Before editing, investigate read-only. Read the code, spec and design sections the task touches, then report a short summary (files to change, patterns to follow, any mismatch with the spec). If the task is wrong or too large, stop and suggest updating the change instead of working around it.
+      - After implementing a task, run lint, typecheck and tests through Turbo filtered to the touched packages, then tick the checkbox in tasks.md.
+      - After each task, STOP, list the changed files. Continue to the next task only when the user says so.

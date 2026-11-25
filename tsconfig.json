@@ -1,0 +1,22 @@
+{
+  "extends": "@abinest/tsconfig/base.json",
+  "compilerOptions": {
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "noEmit": true,
+    "rootDir": "src",
+    "allowImportingTsExtensions": true,
+    "sourceMap": true
+  },
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/**/*.spec.ts",
+    "src/ui.ts",
+    "src/**/*.vue",
+    "src/locales/**",
+    "src/usePoll*.ts",
+    "src/vue-shims.d.ts"
+  ]
+}

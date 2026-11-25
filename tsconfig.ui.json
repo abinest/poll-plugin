@@ -1,0 +1,15 @@
+{
+  "extends": "@abinest/tsconfig/vue.json",
+  "compilerOptions": {
+    "types": [],
+    "rootDir": "src",
+    "noEmit": true
+  },
+  "include": [
+    "src/ui.ts",
+    "src/**/*.vue",
+    "src/locales/**/*.ts",
+    "src/usePoll*.ts",
+    "src/vue-shims.d.ts"
+  ]
+}

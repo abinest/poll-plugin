@@ -1,0 +1,6 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "rootDir": "." },
+  "include": ["src/**/*.ts", "tests/**/*.spec.ts"],
+  "exclude": ["src/ui.ts", "src/**/*.vue", "src/locales/**", "src/usePoll*.ts"]
+}
